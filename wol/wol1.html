@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOL-远程网络唤醒</title>
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WOL-远程网络唤醒</h1>
+        </div>
+        <div class="category">
+            <div class="category-title">远程管理后台</div>
+            <div class="content-row">
+                <div class="name-column">管理地址</div>
+                <div class="description-column">
+                    <a target="_blank" href="https://wol-usb.onrender.com">https://wol-usb.onrender.com</a>
+                </div>
+            </div>
+        </div>
+        <div class="category">
+            <div class="category-title">注意事项</div>
+            <div class="content-row">
+                <div class="name-column">唤醒范围</div>
+                <div class="description-column">
+                    <p>1、仅支持唤醒同网段下的设备</p>
+                    <p>2、仅支持唤醒有线网络的设备，笔记本、无线网卡、USB网卡不支持</p>
+                    <p>3、win10下需要开启"魔术封包唤醒"、"关机 网络唤醒"、Wake on magic packet</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-title">设置教程</div>
+            
+            <div class="content-row">
+                <div class="name-column">BIOS配置 -- 必须做</div>
+                <div class="description-column">
+                    <p>1、 Settings(设置)--->Advanced(高级)--->Power Management Setup(电源管理设置)</p>
+                    <p>  ErP Ready(EuP 2013)--->Disabled(关闭)  一定要设置为关闭</p>
+                    <p>2、 Settings--->Advanced--->Wake Up Event Setup(唤醒事件设置)</p>
+                    <p>  Resume By PCI‑E / Networking Device(PCI‑E/网络设备唤醒)--->Enabled (开启)</p>
+                    <p>3、 如有Wake‑on‑LAN、Wake on PME选项则一并开启</p>
+                    <p>-----------------------------</p>
+                    <p>示例1：</p>
+                    <img src="bios1.png" alt="bios设置">
+                    
+                    <p>示例2：</p>
+                    <img src="bios2.png" alt="bios设置">
+                    
+                    <p>示例3：</p>
+                    <img src="bios3.png" alt="bios设置">
+                    
+                    
+                </div>
+            </div>
+            
+            <div class="content-row">
+                <div class="name-column">Windows7/8/10/11</div>
+                <div class="description-column">
+                    <p>1、设备管理器--->网络适配器</p>
+                    <p>2、找到对应的有线网卡--->右键属性--->高级</p>
+                    <p>3、找到 [ Wake on magic packet when system ] 设为 开启</p>
+                    <p>4、找到 [ 关机网络唤醒 ] 设为 开启</p>
+                    <p>5、找到 [ 魔术封包唤醒 ] 设为 开启</p>
+                    <p>-----------------------------</p>
+                    <p>示例：</p>
+                    <img src="config1.png" alt="设备管理器设置">
+                
+                </div>
+            </div>
+            <div class="content-row">
+                <div class="name-column">Ubuntu</div>
+                <div class="description-column">
+                    <p>安装必要工具：</p>
+                    <p>sudo apt update</p>
+                    <p>sudo apt install ethtool -y</p>
+                    <p>ip a</p>
+                    <p>记下有线网卡名，例如 enp2s0、enp5s0、eth0，同时记下网卡 MAC 地址，发送唤醒包需要。</p>
+                    <p>-----------------------------</p>
+                    <p>检查是否支持、是否开启：</p>
+                    <p>sudo ethtool enp2s0 | grep -i wake</p>
+                    <p>返回：</p>
+                    <p>  Supports Wake‑on: pumbg：硬件支持魔法包唤醒（有 g）</p>
+                    <p>  Wake‑on: d：当前关闭；  Wake‑on: g：已开启魔法包唤醒</p>
+                    <p>-----------------------------</p>
+                    <p>开启wol： (参考文章)</p>
+                    <p><a target="_blank" href="https://comate.baidu.com/zh/page/24ujg86weoh">https://comate.baidu.com/zh/page/24ujg86weoh</a></p>
+                    <p><a target="_blank" href="https://blog.csdn.net/weixin_27966471/article/details/160494618">https://blog.csdn.net/weixin_27966471/article/details/160494618</a></p>
+                    <p><a target="_blank" href="https://blog.csdn.net/wj305585378/article/details/162657778">https://blog.csdn.net/wj305585378/article/details/162657778</a></p>
+                </div>
+            </div>
+            
+            <div class="content-row">
+                <div class="name-column">飞牛(FNOS)</div>
+                <div class="description-column">
+                    <p>飞牛基于Debian，基本和Ubuntu设置方式一样：</p>
+                    <p>开启wol： (参考文章)</p>
+                    <p><a target="_blank" href="https://blog.csdn.net/lfh516069754/article/details/143079226">https://blog.csdn.net/lfh516069754/article/details/143079226</a></p>
+                    <p><a target="_blank" href="https://blog.csdn.net/weixin_44220890/article/details/147807473">https://blog.csdn.net/weixin_44220890/article/details/147807473</a></p>
+                </div>
+            </div>
+            
+            <div class="content-row">
+                <div class="name-column">PVE</div>
+                <div class="description-column">
+                    <p>基本和Ubuntu设置方式一样：</p>
+                    <p>开启wol： (参考文章)</p>
+                    <p><a target="_blank" href="https://blog.csdn.net/ljp1112/article/details/156790904">https://blog.csdn.net/ljp1112/article/details/156790904</a></p>
+                </div>
+            </div>
+            
+            <div class="content-row">
+                <div class="name-column">群晖 DSM</div>
+                <div class="description-column"> ‌控制面板‌ --> ‌硬件和电源‌。 在 [常规]‌ 选项卡下，勾选 ‌启用网络唤醒 (WOL)‌ 选项</div>
+            </div>
+            
+  
+            
+            
+        </div>
+
+        <div class="category">
+            <div class="category-title">其他</div>
+            
+            <div class="content-row">
+                <div class="name-column">-</div>
+                <div class="description-column">-</div>
+            </div>
+            
+        </div>
+        
+    </div>
+</body>
+</html>
